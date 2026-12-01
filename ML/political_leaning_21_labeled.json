@@ -1,0 +1,170 @@
+[
+  {
+    "article_id": "P01-L",
+    "title": "State lawmakers debate energy transition plan",
+    "text": "A state legislative committee is considering a proposal to provide grants for electric-grid upgrades and set new emissions targets for utilities. The plan would be phased in over eight years, and a public hearing is scheduled before the next committee vote.\n\nSupporters argue that the state has waited too long to reduce pollution in communities near industrial plants. They say the grants should prioritize households facing high energy bills and neighborhoods that have carried the greatest environmental burden. Although utilities warn that compliance could be costly, the central question is whether lawmakers will act quickly enough to protect residents. Advocates want stronger deadlines and enforceable accountability measures, not a watered-down compromise that leaves vulnerable communities behind.",
+    "expected_label": "left",
+    "ambiguity": "moderate",
+    "annotation_note": "Synthetic, illustrative US political framing. Label describes editorial framing, not topic or event. Parallel versions share the same fictional scenario."
+  },
+  {
+    "article_id": "P01-C",
+    "title": "State lawmakers debate energy transition plan",
+    "text": "A state legislative committee is considering a proposal to provide grants for electric-grid upgrades and set new emissions targets for utilities. The plan would be phased in over eight years, and a public hearing is scheduled before the next committee vote.\n\nSupporters say the targets could encourage cleaner generation and modernize aging infrastructure, while utilities caution that the costs may affect rates. Analysts at the hearing said the effect on household bills depends on implementation details and future energy demand. The committee has requested revised cost estimates and a schedule of public meetings. No final funding amount has been approved, and several provisions may change before a vote.",
+    "expected_label": "center",
+    "ambiguity": "ambiguous",
+    "annotation_note": "Synthetic, illustrative US political framing. Label describes editorial framing, not topic or event. Parallel versions share the same fictional scenario."
+  },
+  {
+    "article_id": "P01-R",
+    "title": "State lawmakers debate energy transition plan",
+    "text": "A state legislative committee is considering a proposal to provide grants for electric-grid upgrades and set new emissions targets for utilities. The plan would be phased in over eight years, and a public hearing is scheduled before the next committee vote.\n\nCritics warn that the proposal could let regulators make costly energy decisions that should be driven by customers and utilities. They argue that mandatory targets risk increasing bills for families and employers while offering uncertain results. Rather than expanding state oversight, lawmakers should allow competing energy providers to invest according to demand and reliability needs. Supporters of that approach say voluntary upgrades and streamlined permits would deliver improvements without a new layer of mandates.",
+    "expected_label": "right",
+    "ambiguity": "moderate",
+    "annotation_note": "Synthetic, illustrative US political framing. Label describes editorial framing, not topic or event. Parallel versions share the same fictional scenario."
+  },
+  {
+    "article_id": "P02-L",
+    "title": "Governor considers changes to small-business taxes",
+    "text": "The governor has asked lawmakers to review the state tax code after local business associations reported difficulties planning for next year. A draft proposal would revise tax brackets for small companies and expand reporting requirements for certain firms.\n\nCommunity advocates say the debate should begin with whether profitable businesses contribute enough to the schools, transit systems and services on which their employees depend. They favor narrowing exemptions for higher-earning companies while directing relief to genuinely small employers. Business groups have raised compliance concerns, but advocates argue those concerns should not outweigh the need for a fairer tax system. They want lawmakers to judge the proposal by how well it protects public investment and distributes responsibility according to ability to pay.",
+    "expected_label": "left",
+    "ambiguity": "moderate",
+    "annotation_note": "Synthetic, illustrative US political framing. Label describes editorial framing, not topic or event. Parallel versions share the same fictional scenario."
+  },
+  {
+    "article_id": "P02-C",
+    "title": "Governor considers changes to small-business taxes",
+    "text": "The governor has asked lawmakers to review the state tax code after local business associations reported difficulties planning for next year. A draft proposal would revise tax brackets for small companies and expand reporting requirements for certain firms.\n\nThe draft contains both tax-rate adjustments and additional filing requirements, making its overall impact difficult to predict. Accountants say some firms could pay less while others could face higher administrative expenses. Lawmakers have asked for estimates by company size and industry before deciding whether to advance the bill. Public comments will be accepted through the end of the month, and the governor has not committed to a final version.",
+    "expected_label": "center",
+    "ambiguity": "ambiguous",
+    "annotation_note": "Synthetic, illustrative US political framing. Label describes editorial framing, not topic or event. Parallel versions share the same fictional scenario."
+  },
+  {
+    "article_id": "P02-R",
+    "title": "Governor considers changes to small-business taxes",
+    "text": "The governor has asked lawmakers to review the state tax code after local business associations reported difficulties planning for next year. A draft proposal would revise tax brackets for small companies and expand reporting requirements for certain firms.\n\nSmall-business owners say the best solution is to leave more revenue in the hands of the people who earned it. They argue that lower rates and simpler rules would free companies to hire workers, purchase equipment and compete with larger firms. New reporting requirements, in their view, would only expand bureaucracy and distract entrepreneurs from running their businesses. Lawmakers should concentrate on broad tax relief and predictable regulation instead of using the code to direct economic activity.",
+    "expected_label": "right",
+    "ambiguity": "moderate",
+    "annotation_note": "Synthetic, illustrative US political framing. Label describes editorial framing, not topic or event. Parallel versions share the same fictional scenario."
+  },
+  {
+    "article_id": "P03-L",
+    "title": "County explores expansion of health coverage",
+    "text": "County officials are evaluating a proposal to subsidize basic health coverage for residents who earn too much to qualify for existing assistance but struggle to afford private plans. A budget workshop will consider possible eligibility rules and funding sources.\n\nHealth advocates say access to care should not depend on whether a resident can manage another monthly bill. They argue that expanding publicly supported coverage would help families seek treatment before problems become emergencies and reduce unequal access across neighborhoods. Some officials question the expense, but supporters maintain that leaving residents uninsured imposes costs of its own. They urge the county to adopt broad eligibility rules and treat health coverage as a shared public responsibility rather than an individual luxury.",
+    "expected_label": "left",
+    "ambiguity": "moderate",
+    "annotation_note": "Synthetic, illustrative US political framing. Label describes editorial framing, not topic or event. Parallel versions share the same fictional scenario."
+  },
+  {
+    "article_id": "P03-C",
+    "title": "County explores expansion of health coverage",
+    "text": "County officials are evaluating a proposal to subsidize basic health coverage for residents who earn too much to qualify for existing assistance but struggle to afford private plans. A budget workshop will consider possible eligibility rules and funding sources.\n\nThe proposal could assist residents who fall between existing programs, but officials have not determined how many people would qualify. Private insurers and community clinics have been invited to offer estimates, and budget staff are comparing several funding options. Some commissioners want a limited pilot before a permanent commitment, while others prefer a wider launch. The county plans to publish the projected costs before taking a vote.",
+    "expected_label": "center",
+    "ambiguity": "ambiguous",
+    "annotation_note": "Synthetic, illustrative US political framing. Label describes editorial framing, not topic or event. Parallel versions share the same fictional scenario."
+  },
+  {
+    "article_id": "P03-R",
+    "title": "County explores expansion of health coverage",
+    "text": "County officials are evaluating a proposal to subsidize basic health coverage for residents who earn too much to qualify for existing assistance but struggle to afford private plans. A budget workshop will consider possible eligibility rules and funding sources.\n\nOpponents say the county should be careful not to create another expensive government program with unclear long-term obligations. They favor increasing competition among insurers, reducing administrative barriers for clinics and giving residents more control over healthcare spending. Local taxes, they argue, should not rise to fund a system that may duplicate existing services. A narrower safety net for those with the greatest need would be preferable to a broad new subsidy.",
+    "expected_label": "right",
+    "ambiguity": "moderate",
+    "annotation_note": "Synthetic, illustrative US political framing. Label describes editorial framing, not topic or event. Parallel versions share the same fictional scenario."
+  },
+  {
+    "article_id": "P04-L",
+    "title": "School board reviews classroom curriculum rules",
+    "text": "A school board is considering a policy that would update how history and civics materials are selected for middle and high school classrooms. Teachers, parents and administrators were invited to speak at a public meeting this week.\n\nSeveral educators said students need access to histories that include marginalized communities and explain how discrimination has shaped institutions. They worry that the proposed review process could be used to remove challenging but important material. Schools should teach students to examine difficult evidence rather than shield them from uncomfortable subjects, the educators argued. They called for decisions led by trained teachers and historians, with inclusive materials that reflect the full range of students’ experiences.",
+    "expected_label": "left",
+    "ambiguity": "moderate",
+    "annotation_note": "Synthetic, illustrative US political framing. Label describes editorial framing, not topic or event. Parallel versions share the same fictional scenario."
+  },
+  {
+    "article_id": "P04-C",
+    "title": "School board reviews classroom curriculum rules",
+    "text": "A school board is considering a policy that would update how history and civics materials are selected for middle and high school classrooms. Teachers, parents and administrators were invited to speak at a public meeting this week.\n\nBoard members agreed that classroom materials should be accurate and age-appropriate, but they differed over how the review panel should be selected. Parent groups asked for clearer access to reading lists, while teachers requested enough flexibility to meet curriculum standards. The board has not voted on any titles or restrictions. Staff will publish a draft review procedure and invite another round of comments before a final decision.",
+    "expected_label": "center",
+    "ambiguity": "ambiguous",
+    "annotation_note": "Synthetic, illustrative US political framing. Label describes editorial framing, not topic or event. Parallel versions share the same fictional scenario."
+  },
+  {
+    "article_id": "P04-R",
+    "title": "School board reviews classroom curriculum rules",
+    "text": "A school board is considering a policy that would update how history and civics materials are selected for middle and high school classrooms. Teachers, parents and administrators were invited to speak at a public meeting this week.\n\nParents who favor the proposed rules say families deserve a stronger voice in what public schools teach. They argue that greater transparency and clear review standards would prevent lessons from reflecting the political preferences of individual educators. Schools should concentrate on core academic skills and give parents meaningful ways to challenge materials they consider inappropriate. Supporters say the changes would restore accountability to locally elected boards rather than leaving every decision to education officials.",
+    "expected_label": "right",
+    "ambiguity": "moderate",
+    "annotation_note": "Synthetic, illustrative US political framing. Label describes editorial framing, not topic or event. Parallel versions share the same fictional scenario."
+  },
+  {
+    "article_id": "P05-L",
+    "title": "City weighs new rules for rental housing",
+    "text": "City officials are considering a housing package that includes incentives for building apartments, revised inspection procedures and a proposal to limit certain rent increases. The planning department will collect feedback before presenting a final ordinance.\n\nTenant advocates say rising housing costs are forcing families to choose between rent and other necessities. They argue that voluntary development incentives alone will not protect current residents from displacement. The city should establish stronger tenant safeguards, limit abrupt rent increases and invest directly in affordable homes, they say. Landlords have expressed concern about the proposal, but advocates insist that stable housing must take priority over maximizing returns on property investments.",
+    "expected_label": "left",
+    "ambiguity": "moderate",
+    "annotation_note": "Synthetic, illustrative US political framing. Label describes editorial framing, not topic or event. Parallel versions share the same fictional scenario."
+  },
+  {
+    "article_id": "P05-C",
+    "title": "City weighs new rules for rental housing",
+    "text": "City officials are considering a housing package that includes incentives for building apartments, revised inspection procedures and a proposal to limit certain rent increases. The planning department will collect feedback before presenting a final ordinance.\n\nThe package combines several approaches whose effects may differ across neighborhoods. Tenant groups favor the proposed protections, while property owners question whether price limits could discourage maintenance or new construction. Housing researchers have requested information on vacancy rates, development costs and the number of renters affected. Officials said the final version could separate construction incentives from rent provisions, and no implementation date has been selected.",
+    "expected_label": "center",
+    "ambiguity": "ambiguous",
+    "annotation_note": "Synthetic, illustrative US political framing. Label describes editorial framing, not topic or event. Parallel versions share the same fictional scenario."
+  },
+  {
+    "article_id": "P05-R",
+    "title": "City weighs new rules for rental housing",
+    "text": "City officials are considering a housing package that includes incentives for building apartments, revised inspection procedures and a proposal to limit certain rent increases. The planning department will collect feedback before presenting a final ordinance.\n\nProperty owners and market-oriented advocates say the city should remove barriers to construction instead of telling landlords what prices they can charge. They argue that strict rent limits would discourage investment, reduce available housing and create new administrative costs. Faster permits, less restrictive zoning and predictable property rules would give builders a reason to add apartments. In their view, expanding supply through private development is more sustainable than expanding government control over rents.",
+    "expected_label": "right",
+    "ambiguity": "moderate",
+    "annotation_note": "Synthetic, illustrative US political framing. Label describes editorial framing, not topic or event. Parallel versions share the same fictional scenario."
+  },
+  {
+    "article_id": "P06-L",
+    "title": "Regional officials discuss immigration enforcement partnership",
+    "text": "Regional officials are reviewing whether local agencies should enter a formal information-sharing agreement with federal immigration authorities. The proposal covers limited categories of records and would require a public vote.\n\nCivil-rights groups warn that the agreement could make immigrant families less willing to report crimes or seek help from local services. They say public safety depends on trust and that local officers should not be diverted into immigration enforcement. Advocates want firm privacy protections, legal assistance and clear limits on cooperation with federal detention requests. Even if officials describe the plan as narrow, critics argue that its burden would fall disproportionately on vulnerable residents.",
+    "expected_label": "left",
+    "ambiguity": "moderate",
+    "annotation_note": "Synthetic, illustrative US political framing. Label describes editorial framing, not topic or event. Parallel versions share the same fictional scenario."
+  },
+  {
+    "article_id": "P06-C",
+    "title": "Regional officials discuss immigration enforcement partnership",
+    "text": "Regional officials are reviewing whether local agencies should enter a formal information-sharing agreement with federal immigration authorities. The proposal covers limited categories of records and would require a public vote.\n\nOfficials say the agreement might clarify procedures for responding to federal requests, but the legal and operational details remain unsettled. Police representatives have asked how staff time and record security would be affected. Community organizations raised concerns about trust, while supporters asked whether the arrangement could improve coordination. The board has directed its lawyers to review the proposal and publish an explanation of what information could legally be shared.",
+    "expected_label": "center",
+    "ambiguity": "ambiguous",
+    "annotation_note": "Synthetic, illustrative US political framing. Label describes editorial framing, not topic or event. Parallel versions share the same fictional scenario."
+  },
+  {
+    "article_id": "P06-R",
+    "title": "Regional officials discuss immigration enforcement partnership",
+    "text": "Regional officials are reviewing whether local agencies should enter a formal information-sharing agreement with federal immigration authorities. The proposal covers limited categories of records and would require a public vote.\n\nSupporters say local agencies should cooperate with federal authorities to enforce immigration law consistently and protect public safety. They argue that refusing information-sharing requests creates avoidable gaps between levels of government. The agreement, in their view, would strengthen accountability while respecting existing legal limits. Critics cite community concerns, but supporters maintain that clear enforcement rules and cooperation are necessary for a credible immigration system.",
+    "expected_label": "right",
+    "ambiguity": "moderate",
+    "annotation_note": "Synthetic, illustrative US political framing. Label describes editorial framing, not topic or event. Parallel versions share the same fictional scenario."
+  },
+  {
+    "article_id": "P07-L",
+    "title": "State committee hears proposal on workplace rules",
+    "text": "A state committee is reviewing changes to minimum-wage rules and employer scheduling requirements. The proposal would introduce a phased wage increase and require certain businesses to publish schedules further in advance.\n\nWorker advocates say wages have failed to keep pace with the costs many families face. They argue that predictable schedules and a higher wage floor would make it easier for employees to plan childcare, transportation and basic expenses. Business owners have warned of tighter margins, but supporters say fair compensation should not be treated as optional. They want the state to protect workers through enforceable standards rather than relying on employers to improve conditions voluntarily.",
+    "expected_label": "left",
+    "ambiguity": "moderate",
+    "annotation_note": "Synthetic, illustrative US political framing. Label describes editorial framing, not topic or event. Parallel versions share the same fictional scenario."
+  },
+  {
+    "article_id": "P07-C",
+    "title": "State committee hears proposal on workplace rules",
+    "text": "A state committee is reviewing changes to minimum-wage rules and employer scheduling requirements. The proposal would introduce a phased wage increase and require certain businesses to publish schedules further in advance.\n\nSupporters expect the proposal to help workers plan their time and income, while employer associations worry about staffing flexibility and operating expenses. Economists invited to testify offered different projections depending on the pace of implementation and industry conditions. Committee members discussed exemptions for very small firms and a review after the first year. The bill remains under consideration, and its final thresholds have not been set.",
+    "expected_label": "center",
+    "ambiguity": "ambiguous",
+    "annotation_note": "Synthetic, illustrative US political framing. Label describes editorial framing, not topic or event. Parallel versions share the same fictional scenario."
+  },
+  {
+    "article_id": "P07-R",
+    "title": "State committee hears proposal on workplace rules",
+    "text": "A state committee is reviewing changes to minimum-wage rules and employer scheduling requirements. The proposal would introduce a phased wage increase and require certain businesses to publish schedules further in advance.\n\nBusiness associations say a uniform wage and scheduling mandate would place the greatest strain on small employers with unpredictable demand. They argue that wages and working hours should be negotiated between businesses and employees rather than dictated through statewide rules. Flexible arrangements, lower compliance costs and a stronger private job market would give workers more opportunities, supporters say. Lawmakers should avoid regulations that could make entry-level hiring harder.",
+    "expected_label": "right",
+    "ambiguity": "moderate",
+    "annotation_note": "Synthetic, illustrative US political framing. Label describes editorial framing, not topic or event. Parallel versions share the same fictional scenario."
+  }
+]

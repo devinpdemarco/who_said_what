@@ -68,7 +68,7 @@ def analyze_articles(articles):
 
 
 def load_dev_test_articles():
-    data_path = Path(__file__).parents[1] / "news_sentiment_20_labeled.json"
+    data_path = Path(__file__).parents[1] / "political_leaning_21_text_only.json"
     with data_path.open("r", encoding="utf-8") as file:
         documents = json.load(file)
 
@@ -88,7 +88,6 @@ def main():
     for article_result in ml_results["articles"]:
         print(article_result)
 
-    print(ml_results["clusters"])
 
 
 if __name__ == "__main__":
