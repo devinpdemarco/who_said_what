@@ -116,8 +116,8 @@ def run_sentiment_analysis(articles):
             analysis_results.append(
                 {
                     'article_id' : batch_ids[i],
-                    'sentiment_scoring' : result,
-                    'bias_scoring' : bias_results[i]
+                    'sentiment' : result,
+                    'bias' : bias_results[i]
                 }
             )
 
