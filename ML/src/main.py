@@ -16,7 +16,7 @@ except ImportError:
     from keyword_extraction import extract_keywords
     from preprocessing import preprocess_data
 
-def run_pipeline(mode, processed_data, articles):
+def analyze(mode, processed_data, articles):
 
     if mode=='clusters':
         
@@ -82,7 +82,7 @@ def analyze_articles(articles):
 
     with ThreadPoolExecutor(max_workers=2) as exe:
         future_to_id = {
-            exe.submit(run_pipeline, mode, processed_text, prepared_articles) : mode
+            exe.submit(analyze, mode, processed_text, prepared_articles) : mode
             for mode in thread_modes
         }
 
