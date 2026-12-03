@@ -4,7 +4,10 @@
 from functools import lru_cache
 
 from transformers import AutoModel, AutoTokenizer, pipeline
-import numpy as np
+import torch
+
+BATCH_SIZE = 16
+DEVICE = 0 if torch.cuda.is_available() else -1
 
 @lru_cache(maxsize=1)
 def get_classifier():
@@ -25,89 +28,97 @@ def get_classifier():
     return pipeline(
         'text-multi-classification',
         model=model,
-        tokenizer=tokenizer
+        tokenizer=tokenizer,
+        device=DEVICE,
+        batch_size=BATCH_SIZE
     )
 
 
-def get_political_classifier():
+def get_bias_classifier():
     model_name = 'mlburnham/Political_DEBATE_large_v1.0'
-    batch_size = 32
 
     return pipeline(
         'zero-shot-classification',
         model = model_name,
-        batch_size = batch_size
+        device=DEVICE,
+        batch_size = BATCH_SIZE
     )
 
-def predict_political_sentiment(text, classifier):
+def predict_bias(texts, classifier):
     #hypothesis = 'This document is {}.'
     #labels = ['political', 'non-political']
-    LABELS = {
-        "liberal": "left",
-        "centrist": "center",
-        "conservative": "right"
+    labels = {
+        "left-wing or progressive": "left",
+        "politically moderate or centrist": "center",
+        "right-wing or conservative": "right"
     }
-    
-    hypothesis = 'The political views expressed in this article are {}.'
+
+    hypothesis = 'The political perspective expressed in this article is {}.'
+
+    results = classifier(
+        sequences=texts, 
+        candidate_labels=list(labels.keys()), 
+        hypothesis_template = hypothesis, 
+        multi_label=False,
+        batch_size=BATCH_SIZE
+    )
+
+    return [
+        {
+            'label' : labels[result['labels'][0]],
+            'confidence' : result['scores'][0]
+        }
+        for result in results
+    ]
    
 
-    result = classifier(text, list(LABELS.keys()), hypothesis_template = hypothesis, multi_label=False, truncation=True)
-
-
-    return { 
-        'label' : LABELS[result['labels'][0]],
-        'confidence' : result['scores'][0]
-    }
-   
-
-def predict_sentiment(text, classifier):
-    LABELS = {
-        -1 : 'negative',
-        0 : 'neutral',
-        1 : 'positive'
+def predict_sentiment(texts, classifier):
+    labels = {
+        -1: 'negative',
+        0: 'neutral',
+        1: 'positive'
     }
 
-    result = classifier(text, truncation=True, max_length=512)
-    prediction = result['sentiment']
+    results = classifier(
+        texts, 
+        truncation=True, 
+        max_length=512, 
+        batch_size=BATCH_SIZE, 
+        padding=True
+    )
 
-    return {
-        'label' : LABELS[prediction['label']],
-        'confidence' : float(prediction['score'])
-    }
+    return [
+        {
+            'label' : labels[result['sentiment']['label']],
+            'confidence' : result['sentiment']['score']
+        }
+
+        for result in results
+    ]
 
 def run_sentiment_analysis(articles):
-    results = []
 
-    political_classifier = get_political_classifier()
-    classifier = get_classifier()
+    analysis_results = []
+    bias_classifier = get_bias_classifier()
+    sentiment_classifier = get_classifier()
 
-    for article in articles[:5]:
-        article_id = article['id']
-        text = article['cleaned_text']
+    for i in range(0, len(articles), BATCH_SIZE):
+        batch_texts = []
+        batch_ids = []
+        for article in articles[i:BATCH_SIZE]:
+            batch_ids.append(article['id'])
+            batch_texts.append(article['cleaned_text'])
 
-        sentiment_analysis = predict_sentiment(text, classifier)
-        sentiment_label = sentiment_analysis['label']
-        sentiment_confidence = sentiment_analysis['confidence']
-        
-        bias_analysis = predict_political_sentiment(text, political_classifier)
-        bias_label = bias_analysis['label']
-        bias_confidence = bias_analysis['confidence']
+        sentiment_results = predict_sentiment(batch_texts, sentiment_classifier)
+        bias_results = predict_bias(batch_texts, bias_classifier)
 
-        results.append(
-            {
-                'article_id' : article_id,
-
-                'sentiment_scoring': {
-                    'label' : sentiment_label,
-                    'confidence' : sentiment_confidence
-                },
-
-                'political_bias' : {
-                    'label' : bias_label,
-                    'confidence' : bias_confidence
+        for i, result in enumerate(sentiment_results):
+            analysis_results.append(
+                {
+                    'article_id' : batch_ids[i],
+                    'sentiment_scoring' : result,
+                    'bias_scoring' : bias_results[i]
                 }
-            }
-        )
+            )
 
-    return results
-
+    return analysis_results

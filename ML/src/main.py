@@ -1,20 +1,54 @@
 import json
 from pathlib import Path
-
 import numpy as np
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 try:
     from .analyze_sentiment import run_sentiment_analysis
-    from .clustering import create_clusters, find_best_k, package_cluster_info
+    from .clustering import find_best_k, package_cluster_info
     from .embeddings import create_embeddings
     from .keyword_extraction import extract_keywords
     from .preprocessing import preprocess_data
 except ImportError:
     from analyze_sentiment import run_sentiment_analysis
-    from clustering import create_clusters, find_best_k, package_cluster_info
+    from clustering import find_best_k, package_cluster_info
     from embeddings import create_embeddings
     from keyword_extraction import extract_keywords
     from preprocessing import preprocess_data
+
+def run_pipeline(mode, processed_data, articles):
+
+    if mode=='clusters':
+        
+        # create sentence transformer embeddings
+        embeddings = create_embeddings(processed_data)
+
+        # create clusters using k-means
+        # will determine a better algorithm to determine how to decide preset number of clusters
+        # using three for now to work with the mock data
+        _, labels = find_best_k(embeddings)
+
+        # discarding clusters for keyword extraction if not sufficient data for extraction
+        cluster_labels, counts = np.unique(labels, return_counts=True)
+        min_cluster_size = 100 # at least 100 docs in each cluster
+        valid_labels = [
+            label for label, count in zip(cluster_labels, counts)
+            if count >= min_cluster_size
+        ]
+
+        # performing the keyword extraction using yake
+        clustered_keywords = extract_keywords(labels, valid_labels, processed_data)
+
+        cluster_info = package_cluster_info(labels, articles, clustered_keywords, valid_labels)
+
+        return cluster_info
+
+    
+    if mode=='articles':
+        sentiment_results = run_sentiment_analysis(articles)
+
+        return sentiment_results
+
 
 
 def analyze_articles(articles):
@@ -43,28 +77,21 @@ def analyze_articles(articles):
     for article, text in zip(prepared_articles, processed_text):
         article["cleaned_text"] = text
 
-    embeddings = create_embeddings(processed_text)
-    k = find_best_k(embeddings)
-    labels = create_clusters(embeddings, k)
+    results = {}
+    thread_modes = ['clusters', 'articles']
 
-    cluster_labels, counts = np.unique(labels, return_counts=True)
-    min_cluster_size = 3
-    valid_labels = [
-        label
-        for label, count in zip(cluster_labels, counts)
-        if count >= min_cluster_size
-    ]
+    with ThreadPoolExecutor(max_workers=2) as exe:
+        future_to_id = {
+            exe.submit(run_pipeline, mode, processed_text, prepared_articles) : mode
+            for mode in thread_modes
+        }
 
-    clustered_keywords = extract_keywords(labels, valid_labels, processed_text)
-    cluster_info = package_cluster_info(
-        labels, prepared_articles, clustered_keywords, valid_labels
-    )
-    sentiment_results = run_sentiment_analysis(prepared_articles)
+    for future in as_completed(future_to_id):
+        mode = future_to_id[future]
+        result = future.result()
+        results[mode] = result
 
-    return {
-        "articles": sentiment_results,
-        "clusters": cluster_info,
-    }
+    return results
 
 
 def load_dev_test_articles():

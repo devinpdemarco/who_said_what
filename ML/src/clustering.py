@@ -1,4 +1,4 @@
-from sklearn.cluster import KMeans
+from sklearn.cluster import MiniBatchKMeans
 from sklearn.metrics import silhouette_score
 from sklearn.metrics import davies_bouldin_score
 import numpy as np
@@ -10,39 +10,40 @@ def find_best_k(embeddings):
     best_sil_score = -1
     best_db_score = 99999
     best_k = 2
+    best_labels=[]
     for k in range(2,8):
-        kmeans=KMeans(n_clusters=k, n_init=5, max_iter=500, random_state=42)
+        kmeans=MiniBatchKMeans(n_clusters=k, n_init=3, max_iter=100, batch_size=256, random_state=42)
         labels = kmeans.fit_predict(embeddings)
 
         if len(set(labels)) != k:
             continue
+        if len(best_labels)==0:
+            best_labels=labels
 
-        silh_score=silhouette_score(embeddings, labels)
+        silh_score=silhouette_score(
+            embeddings,
+            labels,
+            sample_size=min(1000, len(embeddings)),
+            random_state=42
+        )
+
         db_score = davies_bouldin_score(embeddings, labels)
         if (round(silh_score,2) > best_sil_score) or (round(db_score,2)< best_db_score):
 
             best_sil_score = silh_score
             best_db_score = db_score
             best_k = k
-
+            best_labels = labels
 
     #print(f'Best silhouette score: {best_sil_score:.2f}')
-    return best_k
-
-def create_clusters(embeddings, n_clusters):
-        
-    # applying clustering
-    kmeans= KMeans(n_clusters=n_clusters, n_init=5, max_iter=500, random_state=42)
-    labels = kmeans.fit_predict(embeddings)
-
-    return labels
+    return best_k, best_labels
 
 def package_cluster_info(labels, articles, clustered_keywords, valid_labels):
-    cluster_labels, counts = np.unique(labels, return_counts=True)
+    unique_labels, counts = np.unique(labels, return_counts=True)
 
     cluster_info = []
 
-    for label, count in zip(cluster_labels, counts):
+    for label, count in zip(unique_labels, counts):
         article_ids = []
         num_articles = count.item()
         
